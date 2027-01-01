@@ -27,4 +27,5 @@ sql_build:                   # 5.5s: group Gold in SQL, gold/sql/group/<name>.sq
   - group/group_intercompany
   - group/fact_group_daily
   - group/group_exposure         # reads map_group_customer, saved above
+  - group/group_payment_risk     # 33a: FQF payment stream failures per person (reads _pay_windows, see gold_sql)
   - group/fact_group_kpi         # reads the group tables saved above

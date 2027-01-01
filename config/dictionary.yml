@@ -162,6 +162,20 @@ gold:
       policy_limit: Maximum exposure allowed by the credit policy, INR
       over_limit: True if total_exposure is above policy_limit
       is_late: True if any FQF instalment of the person is overdue
+  group_payment_risk:
+    about: Failed FQF loan payments from the payment stream, one row per group person (the stream pseudonym turned back into the person), built in the nightly group run; totals cover the windows the FQF stream table holds
+    columns:
+      group_customer_key: Joins dim_group_customer
+      as_of_date: Date the table was built (UTC date of the run)
+      is_shared: True if the person is also a BHG patient
+      failure_windows: 10-minute windows with at least one failed payment
+      failed_payments: Failed payments in those windows
+      failed_amount: Amount of the failed payments, INR
+      alert_windows: Windows with a velocity alert (3 or more failed payments)
+      failed_payments_7d: Failed payments in the last 7 days
+      alert_windows_7d: Velocity alert windows in the last 7 days
+      first_failed_ts: First failed payment seen, UTC
+      last_failed_ts: Latest failed payment seen, UTC
   fact_group_kpi:
     about: Headline group numbers, one row per KPI
     columns:
@@ -174,6 +188,7 @@ views:
   v_group_kpi: {about: Headline group numbers}
   v_group_exposure: {about: People owing the group by city and shared, over-limit and late flags, with totals}
   v_group_customers: {about: People by match method, shared or not, and city}
+  v_group_payment_risk: {about: People with failed FQF loan payments from the payment stream by city, shared and 7-day alert flags, with totals}
   v_health_runs: {about: Last run of each pipeline step and its runs and failures in the last 7 days}
   v_health_freshness: {about: How far the company fact reaches and how many days it is behind today}
   v_health_dq: {about: Latest data-quality result per table and rule}

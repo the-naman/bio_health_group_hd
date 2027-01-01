@@ -13,6 +13,8 @@ and are rebuilt in full on every run:
   group_intercompany   one row per BHG invoice paid by an FQF loan: BHG payment vs FQF payout
   fact_group_daily     one row per date, company and measure: amount, intercompany part, group amount
   group_exposure       one row per person who owes the group money, against their credit-policy limit
+  group_payment_risk   33a: one row per person with failed loan payments in the FQF payment stream (the stream's
+                       customer pseudonym turned back into the person, so never two rows for one person)
   fact_group_kpi       one row per headline number, as of the run date
 
 This module keeps the parts that are not a SELECT:

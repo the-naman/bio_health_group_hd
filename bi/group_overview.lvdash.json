@@ -67,6 +67,17 @@
         "FROM bhg_dev.gold.v_group_customers\n",
         "GROUP BY ALL\n"
       ]
+    },
+    {
+      "name": "payments",
+      "displayName": "Failed payments by city",
+      "queryLines": [
+        "SELECT city, CASE WHEN is_shared THEN 'both companies' ELSE 'FQF only' END AS relationship,\n",
+        "       sum(people) AS people, sum(failed_payments) AS failed_payments,\n",
+        "       sum(failed_payments_7d) AS failed_payments_7d, sum(alert_windows_7d) AS alert_windows_7d\n",
+        "FROM bhg_dev.gold.v_group_payment_risk\n",
+        "GROUP BY ALL\n"
+      ]
     }
   ],
   "pages": [
@@ -653,6 +664,71 @@
           "position": {
             "x": 0,
             "y": 17,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w_pay",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payments",
+                  "fields": [
+                    {
+                      "name": "city",
+                      "expression": "`city`"
+                    },
+                    {
+                      "name": "relationship",
+                      "expression": "`relationship`"
+                    },
+                    {
+                      "name": "sum(failed_payments_7d)",
+                      "expression": "SUM(`failed_payments_7d`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "city",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "City"
+                },
+                "y": {
+                  "fieldName": "sum(failed_payments_7d)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Failed payments (7 days)"
+                },
+                "color": {
+                  "fieldName": "relationship",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Relationship"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Failed loan payments by city, last 7 days (payment stream, up to the nightly run)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 23,
             "width": 6,
             "height": 6
           }
